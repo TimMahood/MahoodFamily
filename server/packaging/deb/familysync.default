@@ -1,0 +1,19 @@
+# Settings for the Mahood family sync server. After changing them run:
+#   sudo systemctl restart familysync
+
+# Where files are kept.
+FAMILYSYNC_DATA=/var/lib/familysync
+
+# Address to listen on for plain HTTP (phones on the home Wi-Fi use this).
+FAMILYSYNC_ADDR=:8080
+
+# For automatic HTTPS from outside the home: point a domain at your home IP,
+# forward ports 80 and 443 to this machine, and set the domain here.
+#FAMILYSYNC_DOMAIN=sync.example.com
+#FAMILYSYNC_EMAIL=
+
+# Largest single file, and most one family can store (0 = no limit), in MB.
+#FAMILYSYNC_MAX_UPLOAD_MB=16
+#FAMILYSYNC_QUOTA_MB=2048
+
+#FAMILYSYNC_LOG_REQUESTS=false

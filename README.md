@@ -51,3 +51,10 @@ The signing key comes from repository secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASS
 debug key when no keystore is configured).
 
 One-off Google Cloud setup for sign-in: see [docs/GOOGLE_SETUP.md](docs/GOOGLE_SETUP.md).
+
+## Self-hosted sync server (optional, in testing)
+
+`server/` holds a small server that can replace the Google Drive folder as the
+sync mailbox, with instant updates and no Google sign-in. It runs on a
+Raspberry Pi via Docker or a .deb. The app doesn't use it yet; see
+[server/README.md](server/README.md).
