@@ -1,0 +1,6 @@
+dist/
+
+*.deb
+Dockerfile
+docker-compose.yml
+packaging/

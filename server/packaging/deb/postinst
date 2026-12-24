@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    if ! getent passwd familysync >/dev/null; then
+        adduser --system --group --home /var/lib/familysync --no-create-home familysync >/dev/null
+    fi
+    mkdir -p /var/lib/familysync
+    chown familysync:familysync /var/lib/familysync
+    chmod 700 /var/lib/familysync
+fi
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload >/dev/null || true
+    systemctl enable familysync.service >/dev/null || true
+    systemctl restart familysync.service || true
+fi
+if [ "$1" = "configure" ] && [ -z "$2" ]; then
+    echo
+    echo "Mahood family sync server installed and running on port 8080."
+    echo "Create your family with:  sudo familysync add-family Mahood"
+    echo
+fi
+exit 0

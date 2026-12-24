@@ -1,0 +1,30 @@
+# Mahood family sync server.
+#
+#   docker compose up -d                       start it (builds the image on first run)
+#   docker compose exec familysync /familysync add-family Mahood
+#   docker compose logs -f                     watch it
+#
+# Phones on the home Wi-Fi reach it at http://<pi address>:8080.
+services:
+  familysync:
+    build: .
+    image: familysync:local
+    # Or use the prebuilt image instead of building:
+    # image: ghcr.io/timmahood/mahoodfamily-sync:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      # For automatic HTTPS from outside the home, set FAMILYSYNC_DOMAIN below,
+      # point the domain at your home IP, forward ports 80 and 443 to the Pi,
+      # and uncomment these two lines:
+      # - "80:80"
+      # - "443:443"
+    environment:
+      FAMILYSYNC_DOMAIN: ""        # e.g. sync.example.com
+      FAMILYSYNC_EMAIL: ""         # optional, for Let's Encrypt expiry notices
+      FAMILYSYNC_QUOTA_MB: "2048"
+    volumes:
+      - familysync-data:/data
+
+volumes:
+  familysync-data:
